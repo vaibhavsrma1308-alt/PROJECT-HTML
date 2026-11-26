@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPU | Academic Certificate Verification Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>Lovely Professional University</h1>
+                <p>Official Academic Certificate Verification Portal</p>
+            </div>
+            <nav>
+                <button class="nav-btn active" onclick="showTab('verify-tab')">Verify Certificate</button>
+                <button class="nav-btn" onclick="showTab('issuer-tab')">LPU Issuer Portal</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- TAB 1: PUBLIC VERIFICATION PAGE -->
+        <section id="verify-tab" class="card">
+            <h2>Verify an Academic Record</h2>
+            <p class="subtitle">Enter the Unique Certificate ID provided on the student's document to confirm authenticity.</p>
+            
+            <div class="search-box">
+                <input type="text" id="search-id" placeholder="e.g., LPU-2026-101">
+                <button onclick="verifyCertificate()">Verify Now</button>
+            </div>
+            <p class="hint">Sample IDs to test: <strong>LPU-2026-101</strong> or <strong>LPU-2026-102</strong></p>
+
+            <!-- Verification Result Display -->
+            <div id="result-box" class="hidden"></div>
+        </section>
+
+        <!-- TAB 2: ISSUER LOGIN & DASHBOARD -->
+        <section id="issuer-tab" class="card hidden">
+            
+            <!-- Login Form -->
+            <div id="login-section">
+                <h2>Authorized LPU Issuer Login</h2>
+                <p class="subtitle">Restricted to LPU Examination & Records Department.</p>
+                <form id="login-form">
+                    <label>Staff Email / ID:</label>
+                    <input type="text" id="staff-id" value="admin@lpu.co.in" required>
+                    
+                    <label>Password:</label>
+                    <input type="password" id="staff-pass" value="lpu123" required>
+                    
+                    <button type="submit">Login as Issuer</button>
+                </form>
+                <p class="hint">Default credentials pre-filled for demo (admin@lpu.co.in / lpu123)</p>
+            </div>
+
+            <!-- Issuer Dashboard (Visible after login) -->
+            <div id="dashboard-section" class="hidden">
+                <div class="dash-header">
+                    <h2>Issuer Dashboard — Publish Certificate</h2>
+                    <button class="logout-btn" onclick="logoutIssuer()">Logout</button>
+                </div>
+
+                <!-- Create Certificate Form -->
+                <form id="create-cert-form">
+                    <div class="form-grid">
+                        <div>
+                            <label>Student Full Name:</label>
+                            <input type="text" id="stu-name" placeholder="e.g., Aarav Sharma" required>
+                        </div>
+                        <div>
+                            <label>LPU Registration No:</label>
+                            <input type="text" id="stu-reg" placeholder="e.g., 12604521" required>
+                        </div>
+                        <div>
+                            <label>Program / Degree:</label>
+                            <input type="text" id="stu-course" placeholder="e.g., B.Tech Computer Science" required>
+                        </div>
+                        <div>
+                            <label>CGPA / Grade:</label>
+                            <input type="text" id="stu-cgpa" placeholder="e.g., 8.75" required>
+                        </div>
+                    </div>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="privacy-hide-cgpa">
+                        Privacy Control: Hide CGPA on public verification view
+                    </label>
+
+                    <button type="submit">Issue & Generate Verification ID</button>
+                </form>
+
+                <hr>
+
+                <!-- Issued Records & Status Control -->
+                <h3>Published Records & Status Control</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cert ID</th>
+                            <th>Student Name</th>
+                            <th>Program</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-table-body"></tbody>
+                </table>
+
+                <hr>
+
+                <!-- Audit Log -->
+                <h3>Verification & Issuance Audit Log</h3>
+                <ul id="audit-log-list" class="audit-list"></ul>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Lovely Professional University (LPU) — Division of Examination & Academic Records</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
